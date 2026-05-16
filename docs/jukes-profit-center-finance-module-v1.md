@@ -201,15 +201,21 @@ Output:
 
 ## Static/shared status feed v1
 
-Cain Union can expose a static JSON feed or markdown summary that Bel Air Intel links to. The feed should be safe to share internally because it contains no secrets, no bank account details, no tax filings, no customer PII, and no live credentials.
+Cain Union can expose a static JSON feed or markdown summary that Bel Air Intel links to. Anything committed under `public/status` is publicly servable by the Next.js app, so it must be treated as a fake/null example artifact only. Do not place live Juke's gross sales, labor, COGS, fees, net profit, profit-share pools, customer details, bank data, tax documents, payroll data, credentials, or other real finance records in `public/status`.
 
-Recommended v1 feed fields:
+Real Juke's finance feeds must be implemented only as authenticated, internal-only dashboard/API routes or private storage after owner approval. They must stay outside publicly servable paths and must not be added as static public JSON exports.
+
+Recommended public example feed fields:
 
 ```json
 {
   "client": "jukes-diner",
   "module": "cain-union-finance",
   "mode": "manual-read-only",
+  "visibility": "public-example-only",
+  "example_only": true,
+  "data_policy": "Public status examples must stay fake, null, and example-only; do not commit real Juke's finance numbers under public/status.",
+  "internal_feed_policy": "Real Juke's finance feeds must be authenticated, internal-only, and kept outside publicly servable paths.",
   "period": "YYYY-MM",
   "profit_centers": [
     {
@@ -254,6 +260,13 @@ docs/jukes-profit-center-finance-module-v1.md
 config/jukes-profit-centers.v1.json
 public/status/jukes-finance-status.example.json
 ```
+
+Public-status commit checklist:
+- Keep every finance file under `public/status` named `*.example.json`.
+- Keep `visibility: "public-example-only"`, `example_only: true`, and the public/internal data policy fields in each finance status example.
+- Keep finance metric values in `public/status` fake/null/example-only; never commit numeric live Juke's finance metrics there.
+- Use authenticated internal dashboard/API storage for real Juke's finance feeds; do not place real feeds under `public`.
+- Run `npm test` before committing changes that touch `public/status`.
 
 Suggested dashboard integrations:
 - Bel Air Intel parent dashboard links to Cain Union module status.
