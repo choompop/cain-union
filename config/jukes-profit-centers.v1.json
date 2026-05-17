@@ -1,0 +1,118 @@
+{
+  "client": "jukes-diner",
+  "module": "cain-union-finance",
+  "version": "1.0.0",
+  "mode": "manual-read-only",
+  "book_of_record": false,
+  "guardrails": [
+    "read-only/manual first",
+    "no accounting claims",
+    "no tax claims",
+    "no investment claims",
+    "no money movement",
+    "owner approval required for external commitments and profit-share communication"
+  ],
+  "profit_centers": [
+    {
+      "id": "events-catering",
+      "name": "Events / Catering",
+      "scope": "Private events, catering, pop-ups, buyouts, vendor activations, and event-specific mobile bookings.",
+      "fields": [
+        "gross_sales",
+        "refunds_discounts",
+        "net_sales",
+        "labor",
+        "cogs",
+        "equipment",
+        "payment_fees",
+        "overhead_allocation",
+        "net_profit",
+        "net_profit_margin",
+        "profit_share_pool",
+        "approval_thresholds"
+      ]
+    },
+    {
+      "id": "food-truck-trailer",
+      "name": "Food truck / trailer operations",
+      "scope": "Standalone mobile vending days, routes, recurring locations, festivals, fuel, maintenance, commissary, driver/tow labor, and storage.",
+      "fields": [
+        "gross_sales",
+        "refunds_discounts",
+        "net_sales",
+        "labor",
+        "cogs",
+        "equipment",
+        "payment_fees",
+        "overhead_allocation",
+        "net_profit",
+        "net_profit_margin",
+        "profit_share_pool",
+        "approval_thresholds"
+      ]
+    },
+    {
+      "id": "brick-and-mortar",
+      "name": "Brick & mortar",
+      "scope": "Restaurant sales, dine-in, takeout, delivery aggregator revenue, baseline shop labor, rent, utilities, supplies, and management overhead.",
+      "fields": [
+        "gross_sales",
+        "refunds_discounts",
+        "net_sales",
+        "labor",
+        "cogs",
+        "equipment",
+        "payment_fees",
+        "overhead_allocation",
+        "net_profit",
+        "net_profit_margin",
+        "profit_share_pool",
+        "approval_thresholds"
+      ]
+    },
+    {
+      "id": "merch-packaged-other",
+      "name": "Merch / packaged / other",
+      "scope": "Branded merch, packaged food, sauces, wholesale, collaborations, licensing, sponsorship, and miscellaneous revenue.",
+      "fields": [
+        "gross_sales",
+        "refunds_discounts",
+        "net_sales",
+        "labor",
+        "cogs",
+        "equipment",
+        "payment_fees",
+        "overhead_allocation",
+        "net_profit",
+        "net_profit_margin",
+        "profit_share_pool",
+        "approval_thresholds"
+      ]
+    }
+  ],
+  "calculated_fields": {
+    "net_sales": "gross_sales - refunds_discounts",
+    "net_profit": "net_sales - labor - cogs - equipment - payment_fees - overhead_allocation",
+    "net_profit_margin": "net_profit / net_sales",
+    "profit_share_pool": "owner_approved_formula_only"
+  },
+  "default_approval_thresholds": {
+    "event_projected_margin_floor": 0.15,
+    "labor_percent_review": 0.3,
+    "cogs_percent_review": 0.35,
+    "equipment_percent_review": 0.1,
+    "manual_adjustment_review_usd": 250,
+    "profit_share_pool_owner_approval_usd": 500,
+    "money_movement": "explicit_john_approval_required_outside_v1"
+  },
+  "monthly_review": {
+    "cadence": "monthly after close",
+    "weekly_lightweight_check": true,
+    "outputs": [
+      "profit-center summary",
+      "owner decision list",
+      "threshold changes",
+      "data cleanup tasks"
+    ]
+  }
+}

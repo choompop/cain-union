@@ -1,2 +1,8 @@
-const nextConfig = { output: 'export' }
+const nextConfig = {
+  output: 'export',
+  turbopack: {
+    root: __dirname,
+  },
+}
+
 module.exports = nextConfig

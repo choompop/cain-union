@@ -1,0 +1,90 @@
+{
+  "client": "jukes-diner",
+  "module": "cain-union-finance",
+  "version": "1.0.0",
+  "mode": "manual-read-only",
+  "visibility": "public-example-only",
+  "example_only": true,
+  "data_policy": "Public status examples must stay fake, null, and example-only; do not commit real Juke's finance numbers under public/status.",
+  "internal_feed_policy": "Real Juke's finance feeds must be authenticated, internal-only, and kept outside publicly servable paths.",
+  "period": "YYYY-MM",
+  "last_updated": null,
+  "status": "draft",
+  "profit_centers": [
+    {
+      "id": "events-catering",
+      "status": "unknown",
+      "gross_sales": null,
+      "refunds_discounts": null,
+      "net_sales": null,
+      "labor": null,
+      "cogs": null,
+      "equipment": null,
+      "payment_fees": null,
+      "overhead_allocation": null,
+      "net_profit": null,
+      "net_profit_margin": null,
+      "profit_share_pool": null,
+      "approval_items": []
+    },
+    {
+      "id": "food-truck-trailer",
+      "status": "unknown",
+      "gross_sales": null,
+      "refunds_discounts": null,
+      "net_sales": null,
+      "labor": null,
+      "cogs": null,
+      "equipment": null,
+      "payment_fees": null,
+      "overhead_allocation": null,
+      "net_profit": null,
+      "net_profit_margin": null,
+      "profit_share_pool": null,
+      "approval_items": []
+    },
+    {
+      "id": "brick-and-mortar",
+      "status": "unknown",
+      "gross_sales": null,
+      "refunds_discounts": null,
+      "net_sales": null,
+      "labor": null,
+      "cogs": null,
+      "equipment": null,
+      "payment_fees": null,
+      "overhead_allocation": null,
+      "net_profit": null,
+      "net_profit_margin": null,
+      "profit_share_pool": null,
+      "approval_items": []
+    },
+    {
+      "id": "merch-packaged-other",
+      "status": "unknown",
+      "gross_sales": null,
+      "refunds_discounts": null,
+      "net_sales": null,
+      "labor": null,
+      "cogs": null,
+      "equipment": null,
+      "payment_fees": null,
+      "overhead_allocation": null,
+      "net_profit": null,
+      "net_profit_margin": null,
+      "profit_share_pool": null,
+      "approval_items": []
+    }
+  ],
+  "guardrails": [
+    "read-only/manual first",
+    "no accounting, tax, or investment claims",
+    "no money movement"
+  ],
+  "owner_decisions_needed": [
+    "Confirm approval thresholds",
+    "Choose profit-share policy",
+    "Choose source of truth for gross sales",
+    "Choose overhead allocation method"
+  ]
+}
